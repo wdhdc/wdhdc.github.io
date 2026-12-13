@@ -1,0 +1,9 @@
+import Sudoku.OrbitCount
+namespace Sudoku
+#check @rotateWalk
+#check @rotateWalk_closed
+#check @reverseWalk
+#check @reverseWalk_closed
+#check @edgeMask_rot
+#check @edgeMask_congr
+end Sudoku

@@ -1,0 +1,6 @@
+name = "sudoku"
+version = "0.1.0"
+defaultTargets = ["Sudoku"]
+
+[[lean_lib]]
+name = "Sudoku"

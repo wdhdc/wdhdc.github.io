@@ -1,0 +1,22 @@
+import Sudoku.OrbitDistinct
+open Sudoku
+
+#check @List.map_reverse
+#check @List.reverse_map
+#check @List.reverse_reverse
+#check @List.length_reverse
+#check @List.getElem_reverse
+#check @List.reverse_finRange
+#check @List.finRange_reverse
+#check @List.reverse_map'
+#check @List.map_reverse'
+#check @List.reverse_append
+#check @List.nodup_reverse
+#check @List.Pairwise.reverse
+#check @List.pairwise_reverse
+#check @List.getLast_reverse
+#check @List.head_reverse
+#check @List.reverse_injective
+#check @List.reverse_inj
+#check @List.finRange_map_get
+#check @List.getElem_finRange'

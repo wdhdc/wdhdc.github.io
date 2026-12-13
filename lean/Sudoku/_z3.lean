@@ -1,0 +1,17 @@
+import Sudoku.OrbitCount
+import Sudoku.EdgeMaskRev
+namespace Sudoku
+#check @List.finRange_reverse
+#check @List.map_reverse
+#check @List.all_eq_true
+#check @beq_iff_eq
+#check @Bool.not_eq_true
+#check @List.map_congr_left
+#check @List.length_map
+#check @List.getElem_map
+#check @List.length_finRange
+#check @List.getElem_reverse
+#check @List.length_reverse
+#check @decide_eq_true_eq
+#check @List.all_eq_false
+end Sudoku
