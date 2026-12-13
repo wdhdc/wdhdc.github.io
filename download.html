@@ -32,9 +32,10 @@ hr{border:0;border-top:1px dashed #ddd8c8;margin:16px 0}
   <div class="meta" id="meta">正在读取 meta.json …</div>
   <hr>
   <h2>下载（任一入口均可，国内推荐走代理）</h2>
-  <a class="btn" id="dl-proxy" href="#">① 代理下载（ghproxy）</a>
-  <a class="btn alt" id="dl-proxy2" href="#">② 代理下载（ghfast）</a>
-  <a class="btn gray" id="dl-direct" href="#">③ 直连 GitHub Pages</a>
+  <a class="btn" id="dl-proxy" href="#">① 代理下载（gh-proxy.com，推荐）</a>
+  <a class="btn alt" id="dl-proxy2" href="#">② 代理下载（ghfast.top）</a>
+  <a class="btn gray" id="dl-proxy3" href="#">③ 代理下载（ghproxy.net，较慢）</a>
+  <a class="btn gray" id="dl-direct" href="#">④ 直连 GitHub Pages</a>
   <div class="meta">文件：hongyan-5/data.enc（约 607 KB，需密码解密）</div>
 </div>
 
@@ -55,8 +56,9 @@ python decrypt.py data.enc "你的密码"</pre>
 <script>
 var RAW='https://raw.githubusercontent.com/wdhdc/wdhdc.github.io/main/hongyan-5/data.enc';
 document.getElementById('dl-direct').href='./hongyan-5/data.enc';
-document.getElementById('dl-proxy').href='https://ghproxy.net/'+RAW;
+document.getElementById('dl-proxy').href='https://gh-proxy.com/'+RAW;
 document.getElementById('dl-proxy2').href='https://ghfast.top/'+RAW;
+document.getElementById('dl-proxy3').href='https://ghproxy.net/'+RAW;
 
 function b64u(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
 var meta=null;
