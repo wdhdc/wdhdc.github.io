@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-magic-snake",
+  "title": "数独魔法蛇：头为什么一定会碰到尾巴",
+  "date": "2026-12-13",
+  "description": "定理1专题：只用行列规则，为什么这条蛇必然闭合。含已机器验证的链条与仍缺的一步均如实标注。",
+  "tags": [
+    "数独",
+    "定理证明",
+    "Lean"
+  ],
+  "duration": "02:13",
+  "cover": "cover.png",
+  "file": "video.mp4",
+  "featured": true
+}
