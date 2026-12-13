@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红岩记忆 · 五章版｜加密下载</title>
+<style>
+body{max-width:760px;margin:0 auto;padding:24px 18px 60px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#2b2b2b;line-height:1.7;background:#fbf7f1}
+h1{font-size:22px;color:#8e1b1b;margin:0 0 4px}
+.sub{color:#7a6a5a;font-size:13px;margin-bottom:18px}
+.box{background:#fff;border:1px solid #e2d2b8;border-radius:10px;padding:14px 16px;margin:12px 0}
+.box h2{font-size:15px;color:#8e1b1b;margin:0 0 8px}
+a.btn{display:block;text-align:center;padding:11px;margin:8px 0;border-radius:8px;background:#8e1b1b;color:#ffe9c8;text-decoration:none;font-size:14px}
+a.btn.alt{background:#fff;color:#8e1b1b;border:1px solid #c1272d}
+a.btn.gray{background:#fff;color:#555;border:1px solid #ddd}
+input{width:100%;padding:11px;border:1px solid #d9c9a8;border-radius:8px;font-size:15px;background:#fffdf8}
+button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:#c1272d;color:#fff;font-size:15px;font-weight:600}
+button:disabled{opacity:.6}
+pre{background:#f6efe4;padding:10px;border-radius:8px;overflow:auto;font-size:12px;line-height:1.6}
+.msg{font-size:13px;margin-top:8px;color:#666}
+.msg.ok{color:#1a7a3a}.msg.err{color:#b32020}
+.meta{font-size:12px;color:#7a6a5a;word-break:break-all}
+hr{border:0;border-top:1px dashed #ddd8c8;margin:16px 0}
+</style>
+</head>
+<body>
+<h1>红岩记忆 · 五章版</h1>
+<div class="sub">《红岩》阅读序列化成果 · 红星读书小组 · 加密传输包</div>
+
+<div class="box">
+  <h2>文件</h2>
+  <div class="meta" id="meta">正在读取 meta.json …</div>
+  <hr>
+  <h2>下载（任一入口均可，国内推荐走代理）</h2>
+  <a class="btn" id="dl-proxy" href="#">① 代理下载（ghproxy）</a>
+  <a class="btn alt" id="dl-proxy2" href="#">② 代理下载（ghfast）</a>
+  <a class="btn gray" id="dl-direct" href="#">③ 直连 GitHub Pages</a>
+  <div class="meta">文件：hongyan-5/data.enc（约 607 KB，需密码解密）</div>
+</div>
+
+<div class="box">
+  <h2>在线解密（在浏览器内完成，密码不会上传）</h2>
+  <input id="pw" type="password" placeholder="输入密码" autocomplete="off" spellcheck="false">
+  <button id="go">解密并下载 zip</button>
+  <div class="msg" id="msg"></div>
+</div>
+
+<div class="box">
+  <h2>本地解密（可选）</h2>
+  <pre>pip install cryptography
+python decrypt.py data.enc "你的密码"</pre>
+  <div class="meta">算法：AES-256-GCM；密钥派生：PBKDF2-HMAC-SHA256（310000 次）；附加认证数据：hongyan5。解密脚本见仓库 hongyan-5/decrypt.py。</div>
+</div>
+
+<script>
+var RAW='https://raw.githubusercontent.com/wdhdc/wdhdc.github.io/main/hongyan-5/data.enc';
+document.getElementById('dl-direct').href='./hongyan-5/data.enc';
+document.getElementById('dl-proxy').href='https://ghproxy.net/'+RAW;
+document.getElementById('dl-proxy2').href='https://ghfast.top/'+RAW;
+
+function b64u(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+var meta=null;
+fetch('./hongyan-5/meta.json').then(function(r){return r.json()}).then(function(m){
+  meta=m;
+  var kb=(m.size/1024).toFixed(0);
+  document.getElementById('meta').innerHTML=
+    '包名：'+m.name+'<br>解压后：'+m.file+'（'+kb+' KB，6 个文件）<br>'+
+    '加密：'+m.alg+' / '+m.kdf+' '+m.iterations+' 次<br>'+
+    'SHA-256（明文）：'+m.sha256;
+}).catch(function(e){document.getElementById('meta').textContent='meta.json 读取失败（请通过 wdhdc.github.io 打开本页）';});
+
+document.getElementById('go').onclick=async function(){
+  var msg=document.getElementById('msg'),btn=this,pw=document.getElementById('pw').value;
+  if(!pw){msg.className='msg err';msg.textContent='请输入密码';return;}
+  btn.disabled=true;msg.className='msg';msg.textContent='正在下载密文…';
+  try{
+    if(!meta){meta=await (await fetch('./hongyan-5/meta.json')).json();}
+    var buf=await (await fetch('./hongyan-5/data.enc')).arrayBuffer();
+    msg.textContent='正在派生密钥（约 1 秒）…';
+    var enc=new TextEncoder();
+    var base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:b64u(meta.salt),iterations:meta.iterations,hash:'SHA-256'},
+      base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(meta.iv),additionalData:enc.encode('hongyan5')},key,buf);
+    var hash=await crypto.subtle.digest('SHA-256',pt);
+    var hex=[].map.call(new Uint8Array(hash),function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+    if(meta.sha256&&hex!==meta.sha256){throw new Error('校验失败，文件可能不完整');}
+    var blob=new Blob([pt],{type:'application/zip'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=meta.file||'红岩记忆_五章版.zip';
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+    msg.className='msg ok';msg.textContent='解密成功，已开始下载：'+(meta.file||'红岩记忆_五章版.zip');
+  }catch(e){
+    msg.className='msg err';
+    msg.textContent=(e&&e.name==='OperationError')?'密码错误，或文件不完整':('失败：'+e.message);
+  }
+  btn.disabled=false;
+};
+</script>
+</body>
+</html>

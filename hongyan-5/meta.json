@@ -1,0 +1,13 @@
+{
+  "name": "红岩记忆 · 五章版",
+  "file": "红岩记忆_五章版.zip",
+  "size": 621087,
+  "sha256": "21bfea3512427737a0a7c86aa10a5f146b8fd48e68183a5e8d412290390b615e",
+  "alg": "AES-256-GCM",
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "iterations": 310000,
+  "salt": "FoD9z6un9mPaOwAFD94RJg==",
+  "iv": "5DhXXZTAq1Evg5Jn",
+  "ciphertext_size": 621103,
+  "ciphertext_sha256": "3d18e612bc7454a61f10abea77c7833850d8be9ba32cbd551e03f8e92986ebbf"
+}
