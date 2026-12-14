@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 红岩记忆 · 五章版 —— AES-256-GCM 解密脚本
+# 红岩记忆 —— AES-256-GCM 解密脚本
 import sys, os, json, base64, hashlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -18,7 +18,7 @@ def main():
     pt = AESGCM(key).decrypt(iv, ct, b"hongyan5")
     if hashlib.sha256(pt).hexdigest() != meta["sha256"]:
         raise SystemExit("校验失败：文件不完整")
-    out = meta.get("file", "红岩记忆_五章版.zip")
+    out = meta.get("file", "红岩记忆.zip")
     open(out, "wb").write(pt)
     print("解密完成：", out, "（", len(pt), "字节）")
 

@@ -1,0 +1,13 @@
+{
+  "name": "红岩记忆",
+  "file": "红岩记忆.zip",
+  "size": 1928335,
+  "sha256": "6af54e5e363507e33dc9206f27db897777451e4fb19cc8a4e1072b9f938a7cdc",
+  "alg": "AES-256-GCM",
+  "kdf": "PBKDF2-HMAC-SHA256",
+  "iterations": 310000,
+  "salt": "+9UaownpP99co60XmUt60g==",
+  "iv": "LU/ivApuesWxcaGa",
+  "ciphertext_size": 1928351,
+  "ciphertext_sha256": "63871c63cffbfbd921ca2135240857f12009d581eb463ed8c4a2745382f0feef"
+}
