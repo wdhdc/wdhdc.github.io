@@ -1,7 +1,7 @@
 {
   "repo": "wdhdc/wdhdc.github.io",
   "branch": "main",
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "note": "在 videos 下新建视频文件夹（含 info.json），然后在本文件 videos 数组中追加 {\"folder\": \"文件夹名\"} 即可。详细说明见 videos/需要什么文件.txt",
   "videos": [
     {
@@ -15,6 +15,9 @@
     },
     {
       "folder": "2026-12-13-theorem1-lecture"
+    },
+    {
+      "folder": "2026-12-16-full-2160"
     }
   ]
 }
